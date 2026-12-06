@@ -21,5 +21,8 @@ npm run dev
 ## Rules to keep
 Verify prices and payments on the server. Commission is configured in `platformSettings`, not hardcoded. Every admin action is written to `auditLogs`.
 
+## Auth
+Email/password and Google via Firebase Auth. Every new account is a `customer`. To make an admin, set `role: "admin"` on that user in `users/{uid}` in the Firestore console. Vendor and rider roles are granted by the approval workflow (server-side), never by the client. Enable Email/Password and Google in Firebase Console → Authentication.
+
 ## Next
 Auth and roles → vendor registration and approval → catalogue → cart/checkout/payments → vendor orders → riders and admin.
