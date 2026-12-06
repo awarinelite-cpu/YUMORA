@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yumora – Good food. Good mood. Every day.</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF9F2;--card:#fff;--tx:#252525;--mut:#7a7068;--peach:#FFE8D8;--or:#F47B38;--gr:#205C45;--line:#f0e4d8;--grbg:#e3f1ea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a17;--card:#2a2622;--tx:#f6efe8;--mut:#b5a99d;--peach:#3b2a1f;--line:#3a342e;--grbg:#1f3a2f;--gr:#6fd0a3;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1a17;--card:#2a2622;--tx:#f6efe8;--mut:#b5a99d;--peach:#3b2a1f;--line:#3a342e;--grbg:#1f3a2f;--gr:#6fd0a3;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--tx);font:400 15px/1.45 Inter,system-ui,sans-serif}
+h1,h2,h3,.h{font-family:Manrope,Inter,system-ui,sans-serif;font-weight:800}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+#app{max-width:430px;height:100%;margin:0 auto;position:relative;overflow:hidden;background:var(--bg)}
+.scr{position:absolute;inset:0;overflow-y:auto;padding:16px 16px 96px}
+.btn{background:var(--or);color:#fff;font-weight:600;border-radius:16px;padding:14px 18px;width:100%;min-height:48px}
+.btn.sec{background:var(--peach);color:var(--or)}
+.card{background:var(--card);border-radius:18px;border:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:10px}.sp{justify-content:space-between}
+.mut{color:var(--mut);font-size:13px}.or{color:var(--or);font-weight:600}
+.chip{padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);white-space:nowrap;font-size:14px;min-height:40px}
+.chip.on{background:var(--or);color:#fff;border-color:var(--or)}
+.scroll{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px}
+.badge{background:var(--grbg);color:var(--gr);border-radius:99px;padding:2px 8px;font-size:12px;font-weight:600}
+.ph{background:var(--peach);display:grid;place-items:center;border-radius:14px}
+.fc{min-width:150px;padding:10px}.fc .ph{height:100px;font-size:52px}
+.nav{position:absolute;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--mut);min-height:48px;gap:2px}.nav button.on{color:var(--or);font-weight:600}.nav span{font-size:20px}
+.ban{background:linear-gradient(135deg,var(--or),#f9a35e);color:#fff;border-radius:20px;padding:20px;position:relative;overflow:hidden}
+.ban .big{position:absolute;right:-6px;bottom:-14px;font-size:92px}
+.ban button{background:#fff;color:var(--or);border-radius:99px;padding:8px 16px;font-weight:600;margin-top:10px}
+input,textarea{font:inherit;width:100%;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:14px;padding:12px 14px}
+.opt{display:flex;justify-content:space-between;padding:12px 4px;border-bottom:1px solid var(--line);min-height:48px;width:100%;text-align:left}
+.dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:inline-grid;place-items:center;font-size:12px;color:#fff}.dot.on{background:var(--or);border-color:var(--or)}
+.over{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;align-items:flex-end}
+.sheet{background:var(--bg);border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));width:100%;max-height:88%;overflow-y:auto}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:100%;gap:12px;padding:24px}
+.logo{font-family:Manrope,sans-serif;font-weight:800;font-size:36px;color:var(--or)}
+.pop{animation:pop .7s ease both}@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+.tl{display:flex;gap:12px;padding-bottom:16px;position:relative}.tl .dot{flex:none}
+.tl:not(:last-child)::before{content:"";position:absolute;left:10px;top:24px;bottom:0;width:2px;background:var(--line)}
+.tl.done:not(:last-child)::before{background:var(--or)}
+.toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:99px;z-index:30;font-size:14px}
+.dots{display:flex;gap:6px;justify-content:center}.dots i{width:8px;height:8px;border-radius:9px;background:var(--line)}.dots i.on{width:22px;background:var(--or)}
+.x{font-size:22px;min-width:44px;min-height:44px}
+</style></head><body><div id="app"></div>
+<script>
+var V=[{id:1,n:"Mama Titi’s Kitchen",e:"🍲",cat:"Nigerian",t:"25–35 min",r:4.8,rv:312,loc:"Wuse II, Abuja",hrs:"9am – 10pm"},
+{id:2,n:"Roma Bites",e:"🍕",cat:"Italian",t:"30–40 min",r:4.6,rv:154,loc:"Garki, Abuja",hrs:"11am – 11pm"},
+{id:3,n:"Sweet Crumbs Bakery",e:"🧁",cat:"Bakery",t:"20–30 min",r:4.9,rv:98,loc:"Maitama, Abuja",hrs:"8am – 8pm"}];
+var F=[{id:1,v:1,n:"Party Jollof Rice",e:"🍛",d:"Smoky jollof with fried plantain.",p:2500,k:"meal"},
+{id:2,v:1,n:"Egusi Soup & Pounded Yam",e:"🥘",d:"Rich egusi with assorted meat.",p:3200,k:"meal"},
+{id:3,v:1,n:"Chapman",e:"🍹",d:"Chilled Nigerian classic.",p:1200,k:"simple"},
+{id:4,v:1,n:"Ofada Rice & Stew",e:"🌶️",d:"Ofada rice, ayamase stew.",p:3000,k:"meal",out:1},
+{id:5,v:2,n:"Margherita Pizza",e:"🍕",d:"Tomato, mozzarella, basil.",p:4500,k:"simple"},
+{id:6,v:2,n:"Spaghetti Bolognese",e:"🍝",d:"Slow-cooked beef ragù.",p:3800,k:"simple"},
+{id:7,v:3,n:"Red Velvet Slice",e:"🍰",d:"Cream-cheese frosting.",p:1800,k:"simple"},
+{id:8,v:3,n:"Meat Pie (2 pcs)",e:"🥧",d:"Golden, freshly baked.",p:1500,k:"simple"}];
+var O={portion:[["Regular",0],["Large",800]],protein:[["Chicken",1500],["Beef",1200],["Fish",1800],["None",0]],sides:[["Fried plantain",500],["Coleslaw",400],["Moi moi",600]],sauce:[["Extra sauce",200]]};
+var FEE={vendor:500,yumora:700,pickup:0};
+var ST=[["Placed","Your order has been received"],["Confirmed","Vendor accepted your order"],["Preparing","Your delicious meal is being prepared"],["Ready","Your food is ready"],["Picked up","Your rider has collected your order"],["Delivered","Enjoy your meal!"]];
+var OB=[["🍽️","Discover delicious food","Explore amazing meals from vendors around you"],["❤️","Find your favourites","From local delicacies to international cuisine"],["🛵","Delivered with care","Enjoy convenient delivery right to your doorstep"]];
+var s={scr:"splash",ob:0,tab:"home",cat:"All",q:"",vid:null,fid:null,sel:{},qty:1,cart:{vid:null,items:[]},del:"yumora",pay:"card",st:0,promo:0,fav:{},modal:null,toast:"",timer:null,placed:false};
+var $=function(i){return document.getElementById(i)};
+var N=function(n){return "₦"+n.toLocaleString("en-NG")};
+var vOf=function(id){return V.find(function(v){return v.id==id})};
+var fOf=function(id){return F.find(function(f){return f.id==id})};
+function go(x){s.scr=x;if(x!=="track")clearInterval(s.timer);draw()}
+function tab(t){s.tab=t;s.scr="main";draw()}
+function toast(m){s.toast=m;draw();setTimeout(function(){s.toast="";draw()},1800)}
+function foodCard(f){var v=vOf(f.v);return '<button class="card fc" onclick="openFood('+f.id+')" style="text-align:left"><div class="ph">'+f.e+'</div><div style="font-weight:600;margin-top:8px">'+f.n+'</div><div class="mut">'+v.n+'</div><div class="row sp"><span class="or">'+N(f.p)+'</span><span class="mut">★ '+v.r+'</span></div></button>'}
+function vCard(v){return '<button class="card row" onclick="openV('+v.id+')" style="padding:12px;text-align:left;width:100%;margin-bottom:10px"><div class="ph" style="width:64px;height:64px;font-size:34px">'+v.e+'</div><div style="flex:1"><div style="font-weight:600">'+v.n+' <span class="badge">✓ Verified</span></div><div class="mut">'+v.cat+' · '+v.t+'</div><div class="mut">★ '+v.r+' ('+v.rv+')</div></div></button>'}
+function openV(id){s.vid=id;go("vendor")}
+function openFood(id){var f=fOf(id);if(f.out)return toast("That meal is unavailable right now");s.fid=id;s.sel={portion:0,protein:null,sides:{},sauce:0};s.qty=1;s.modal="food";draw()}
+function price(){var f=fOf(s.fid),a=0;if(f.k=="meal"){a+=O.portion[s.sel.portion][1];if(s.sel.protein!==null)a+=O.protein[s.sel.protein][1];for(var k in s.sel.sides)if(s.sel.sides[k])a+=O.sides[k][1];if(s.sel.sauce)a+=O.sauce[0][1]}return (f.p+a)*s.qty}
+function pick(g,i){if(g=="portion")s.sel.portion=i;if(g=="protein")s.sel.protein=i;if(g=="sides")s.sel.sides[i]=!s.sel.sides[i];if(g=="sauce")s.sel.sauce=s.sel.sauce?0:1;draw()}
+function qty(d){s.qty=Math.max(1,s.qty+d);draw()}
+function addCart(force){var f=fOf(s.fid);if(s.cart.vid&&s.cart.vid!=f.v&&!force){s.modal="conflict";return draw()}
+if(force)s.cart={vid:null,items:[]};s.cart.vid=f.v;var d=[];if(f.k=="meal"){d.push(O.portion[s.sel.portion][0]);if(s.sel.protein!==null)d.push(O.protein[s.sel.protein][0]);for(var k in s.sel.sides)if(s.sel.sides[k])d.push(O.sides[k][0]);if(s.sel.sauce)d.push("Extra sauce")}
+var n=$("note");s.cart.items.push({f:f.id,d:d.join(", "),q:s.qty,t:price(),note:n?n.value:""});s.modal=null;toast("Added to cart");}
+function rm(i){s.cart.items.splice(i,1);if(!s.cart.items.length)s.cart.vid=null;draw()}
+function sub(){return s.cart.items.reduce(function(a,i){return a+i.t},0)}
+function totals(){var u=sub(),d=Math.round(u*s.promo),dl=FEE[s.del],sv=u?100:0;return{u:u,d:d,dl:dl,sv:sv,t:u-d+dl+sv}}
+function applyPromo(){var c=$("pc").value.trim().toUpperCase();if(c=="YUMORA10"){s.promo=.1;toast("10% discount applied")}else{s.promo=0;toast("That code isn’t valid")}}
+function place(){s.placed=true;s.modal="paying";draw();setTimeout(function(){s.modal=null;s.res="success";s.cart={vid:null,items:[]};go("paid")},1400)}
+function startTrack(){s.st=0;go("track");s.timer=setInterval(function(){if(s.st<(s.del=="pickup"?3:5)){s.st++;draw()}else clearInterval(s.timer)},4000)}
+function fav(id){s.fav[id]=!s.fav[id];draw()}
+function nav(){var T=[["home","🏠","Home"],["explore","🔍","Explore"],["orders","🧾","Orders"],["saved","♡","Saved"],["profile","👤","Profile"]];return '<div class="nav">'+T.map(function(t){return '<button class="'+(s.tab==t[0]?"on":"")+'" onclick="tab(\''+t[0]+'\')"><span>'+t[1]+'</span>'+t[2]+'</button>'}).join("")+'</div>'}
+function empty(e,t,m){return '<div class="center">'+'<div style="font-size:56px">'+e+'</div><h3>'+t+'</h3><div class="mut">'+m+'</div></div>'}
+function home(){var cats=["All","Nigerian","Italian","Bakery","Fast food","Drinks","Desserts"];
+var fl=F.filter(function(f){var v=vOf(f.v);return (s.cat=="All"||v.cat==s.cat)&&(!s.q||(f.n+v.n+v.cat).toLowerCase().indexOf(s.q.toLowerCase())>-1)});
+var vl=V.filter(function(v){return (s.cat=="All"||v.cat==s.cat)&&(!s.q||(v.n+v.cat).toLowerCase().indexOf(s.q.toLowerCase())>-1)});
+return '<div class="row sp"><div><span class="logo" style="font-size:24px">Yumora</span><div class="mut">📍 Wuse II, Abuja ▾</div></div><div class="row"><button class="x" aria-label="Notifications">🔔</button><div class="ph" style="width:40px;height:40px;border-radius:50%;font-weight:700;color:var(--or)">H</div></div></div>'
++'<h2 style="margin-top:14px">Good evening, Hannatu</h2><div class="mut">What are you craving today?</div>'
++'<input id="q" placeholder="Search meals, restaurants and vendors" value="'+s.q+'" oninput="s.q=this.value;sr()" style="margin:12px 0" aria-label="Search">'
++'<div class="ban"><div style="font-size:13px">Weekend special</div><h3 style="font-size:20px;max-width:200px">Jollof & chicken, 10% off</h3><div style="font-size:13px">Use code YUMORA10</div><button onclick="openV(1)">Explore</button><div class="big">🍛</div></div>'
++'<div class="scroll" style="margin:14px 0">'+cats.map(function(c){return '<button class="chip '+(s.cat==c?"on":"")+'" onclick="s.cat=\''+c+'\';draw()">'+c+'</button>'}).join("")+'</div>'
++(fl.length||vl.length?'<h3>Popular near you</h3><div class="scroll" style="margin:10px 0 18px">'+fl.map(foodCard).join("")+'</div><h3 style="margin-bottom:10px">Top-rated vendors</h3>'+vl.map(vCard).join(""):empty("🍽️","No food found","Try another search or category."))}
+function sr(){var p=$("q").selectionStart;draw();var q=$("q");if(q){q.focus();q.setSelectionRange(p,p)}}
+function main(){var b;if(s.tab=="home")b=home();else if(s.tab=="explore"){b='<h2>Explore</h2><div class="mut" style="margin-bottom:12px">Food and vendors, side by side</div><h3 style="margin-bottom:8px">Vendors</h3>'+V.map(vCard).join("")+'<h3 style="margin:8px 0">Meals</h3><div class="scroll">'+F.map(foodCard).join("")+'</div>'}
+else if(s.tab=="orders")b=empty("🧾","No order history yet","Your active and past orders will show up here.")+(s.placed?'<button class="btn" onclick="startTrack()">Track my last order</button>':'');
+else if(s.tab=="saved"){var sv=F.filter(function(f){return s.fav[f.id]});b=sv.length?'<h2 style="margin-bottom:12px">Saved</h2><div class="scroll">'+sv.map(foodCard).join("")+'</div>':empty("♡","Nothing saved yet","Tap the heart on a vendor to save it.")}
+else b='<h2>Profile</h2><div class="card" style="padding:14px;margin-top:12px"><b>Hannatu</b><div class="mut">Saved addresses · Help and support · Settings</div></div>';
+return '<div class="scr">'+b+'</div>'+nav()+(s.cart.items.length?'<button class="btn" onclick="go(\'cart\')" style="position:absolute;left:16px;right:16px;bottom:78px;z-index:5;width:auto;box-shadow:0 6px 16px rgba(0,0,0,.2)">View cart · '+s.cart.items.length+' item(s) · '+N(sub())+'</button>':'')}
+function vendor(){var v=vOf(s.vid),fl=F.filter(function(f){return f.v==v.id});
+return '<div class="scr" style="padding:0 0 90px"><div class="ph" style="height:150px;border-radius:0;font-size:80px;position:relative">'+v.e+'<button class="x" onclick="tab(\'home\')" aria-label="Back" style="position:absolute;left:8px;top:8px;background:var(--card);border-radius:50%">←</button><button class="x" onclick="fav('+(1000+v.id)+')" aria-label="Favourite" style="position:absolute;right:8px;top:8px;background:var(--card);border-radius:50%">'+(s.fav[1000+v.id]?"❤️":"♡")+'</button></div>'
++'<div style="padding:16px"><h2>'+v.n+'</h2><div class="row" style="margin:6px 0"><span class="badge">✓ Verified</span><span class="mut">★ '+v.r+' ('+v.rv+' reviews)</span></div><div class="mut">'+v.cat+' · '+v.loc+' · Open '+v.hrs+'</div><div class="mut">Prep '+v.t+' · Vendor delivery from ₦500 · Yumora rider ₦700 · Pickup free</div>'
++'<h3 style="margin:18px 0 8px">Menu</h3>'+fl.map(function(f){return '<div class="card row" style="padding:10px;margin-bottom:10px;opacity:'+(f.out?.55:1)+'"><div class="ph" style="width:72px;height:72px;font-size:38px">'+f.e+'</div><div style="flex:1"><b>'+f.n+'</b><div class="mut">'+f.d+'</div><div class="or">'+N(f.p)+'</div></div>'+(f.out?'<span class="mut">Unavailable</span>':'<button class="btn" style="width:auto;padding:8px 16px;min-height:40px" onclick="openFood('+f.id+')">Add</button>')+'</div>'}).join("")+'</div></div>'+(s.cart.items.length?'<button class="btn" onclick="go(\'cart\')" style="position:absolute;left:16px;right:16px;bottom:16px;width:auto">View cart · '+N(sub())+'</button>':'')}
+function grp(t,g,list,multi){return '<h3 style="margin:14px 0 2px;font-size:15px">'+t+'</h3>'+list.map(function(o,i){var on=g=="sides"?s.sel.sides[i]:g=="sauce"?s.sel.sauce:s.sel[g]===i;return '<button class="opt" onclick="pick(\''+g+'\','+i+')"><span><span class="dot '+(on?"on":"")+'">'+(on?"✓":"")+'</span> '+o[0]+'</span><span class="mut">'+(o[1]?"+"+N(o[1]):"Free")+'</span></button>'}).join("")}
+function foodSheet(){var f=fOf(s.fid);return '<div class="over" onclick="if(event.target==this){s.modal=null;draw()}"><div class="sheet"><div class="ph" style="height:120px;font-size:64px">'+f.e+'</div><h2 style="margin-top:10px">'+f.n+'</h2><div class="mut">'+f.d+'</div>'
++(f.k=="meal"?grp("Portion size","portion",O.portion)+grp("Protein","protein",O.protein)+grp("Side dishes","sides",O.sides)+grp("Extra sauce","sauce",O.sauce):"")
++'<h3 style="margin:14px 0 6px;font-size:15px">Special instructions</h3><textarea id="note" rows="2" placeholder="Less pepper, please…"></textarea>'
++'<div class="row sp" style="margin:14px 0"><div class="row"><button class="chip" onclick="qty(-1)" aria-label="Less">−</button><b>'+s.qty+'</b><button class="chip" onclick="qty(1)" aria-label="More">+</button></div><b class="or" style="font-size:18px">'+N(price())+'</b></div><button class="btn" onclick="addCart()">Add to cart · '+N(price())+'</button></div></div>'}
+function cart(){var t=totals();if(!s.cart.items.length)return '<div class="scr">'+empty("🛒","Your cart is empty","Add something delicious to get started.")+'<button class="btn" onclick="tab(\'home\')">Browse food</button></div>';
+return '<div class="scr"><div class="row"><button class="x" onclick="tab(\'home\')" aria-label="Back">←</button><h2>Your cart</h2></div><div class="mut" style="margin:6px 0 12px">From '+vOf(s.cart.vid).n+'</div>'
++s.cart.items.map(function(i,ix){var f=fOf(i.f);return '<div class="card row" style="padding:10px;margin-bottom:10px"><div class="ph" style="width:56px;height:56px;font-size:30px">'+f.e+'</div><div style="flex:1"><b>'+f.n+'</b> × '+i.q+'<div class="mut">'+i.d+(i.note?" · “"+i.note+"”":"")+'</div><div class="or">'+N(i.t)+'</div></div><button class="x" onclick="rm('+ix+')" aria-label="Remove">🗑</button></div>'}).join("")
++'<button class="chip" onclick="openV('+s.cart.vid+')" style="margin-bottom:12px">+ Add more items</button>'
++'<div class="card" style="padding:14px"><div class="row sp"><span>Subtotal</span><span>'+N(t.u)+'</span></div><div class="mut">Delivery and fees are shown at checkout.</div></div><button class="btn" style="margin-top:14px" onclick="go(\'checkout\')">Checkout</button></div>'}
+function checkout(){var t=totals();var D=[["vendor","Vendor delivery","Their own rider"],["yumora","Yumora rider","Platform delivery"],["pickup","Pickup","Collect from vendor"]];var P=[["card","Debit card"],["transfer","Bank transfer"]];
+return '<div class="scr"><div class="row"><button class="x" onclick="go(\'cart\')" aria-label="Back">←</button><h2>Checkout</h2></div>'
++'<h3 style="margin:12px 0 6px">Delivery information</h3><div class="card" style="padding:12px"><b>Home</b><div class="mut">Wuse II, Abuja · Gate and landmark notes can be added</div></div><input placeholder="Contact number" style="margin-top:8px" aria-label="Contact number"><input placeholder="Delivery instructions (estate, landmark, gate)" style="margin-top:8px" aria-label="Delivery instructions">'
++'<h3 style="margin:14px 0 2px">Delivery method</h3>'+D.map(function(d){return '<button class="opt" onclick="s.del=\''+d[0]+'\';draw()"><span><span class="dot '+(s.del==d[0]?"on":"")+'">'+(s.del==d[0]?"✓":"")+'</span> '+d[1]+'<div class="mut">'+d[2]+'</div></span><span class="mut">'+(FEE[d[0]]?N(FEE[d[0]]):"Free")+'</span></button>'}).join("")
++'<h3 style="margin:14px 0 2px">Payment</h3>'+P.map(function(d){return '<button class="opt" onclick="s.pay=\''+d[0]+'\';draw()"><span><span class="dot '+(s.pay==d[0]?"on":"")+'">'+(s.pay==d[0]?"✓":"")+'</span> '+d[1]+'</span></button>'}).join("")
++'<div class="row" style="margin:12px 0"><input id="pc" placeholder="Promo code" aria-label="Promo code"><button class="chip" onclick="applyPromo()">Apply</button></div>'
++'<div class="card" style="padding:14px"><div class="row sp"><span>Food subtotal</span><span>'+N(t.u)+'</span></div><div class="row sp"><span>Delivery</span><span>'+N(t.dl)+'</span></div><div class="row sp"><span>Service fee</span><span>'+N(t.sv)+'</span></div><div class="row sp"><span>Discount</span><span>−'+N(t.d)+'</span></div><div class="row sp" style="margin-top:8px"><b>Total</b><b class="or">'+N(t.t)+'</b></div></div>'
++'<button class="btn" style="margin-top:14px" onclick="place()">Place order · '+N(t.t)+'</button><div class="mut" style="text-align:center;margin-top:8px">The order is confirmed only after payment is verified.</div></div>'}
+function paid(){return '<div class="center"><div style="font-size:64px" class="pop">✅</div><h2>Payment successful</h2><div class="mut">Thank you, Hannatu! The vendor has your order.</div><button class="btn" onclick="startTrack()">Track my order</button><button class="btn sec" onclick="tab(\'home\')">Back to home</button></div>'}
+function track(){var L=s.del=="pickup"?ST.slice(0,4):ST.filter(function(x,i){return true});var v=vOf(1);
+return '<div class="scr"><div class="row"><button class="x" onclick="tab(\'orders\')" aria-label="Back">←</button><h2>Order #YM-4821</h2></div><div class="card" style="padding:14px;margin:12px 0"><b>'+(s.del=="pickup"?"Pickup":s.del=="yumora"?"Yumora rider":"Vendor delivery")+'</b><div class="mut">'+(s.del=="pickup"?"Collect from the vendor when your order is ready.":"Estimated arrival 25–35 min")+'</div>'+(s.st>=4&&s.del=="yumora"?'<div style="margin-top:6px">🛵 Your rider: Emeka · 📞 Contact</div>':'')+'</div>'
++L.map(function(x,i){var d=i<=s.st;return '<div class="tl '+(d?"done":"")+'"><span class="dot '+(d?"on":"")+'">'+(d?"✓":"")+'</span><div><b>'+(i==3&&s.del=="pickup"?"Ready for pickup":x[0])+'</b><div class="mut">'+x[1]+'</div></div></div>'}).join("")
++(s.st>=(L.length-1)?'<button class="btn" onclick="s.modal=\'rate\';draw()">Rate your meal</button>':'<button class="btn sec" onclick="toast(\'Support will be in touch\')">Order support</button>')+'</div>'}
+function draw(){var h="";var sc=s.scr;
+if(sc=="splash")h='<div class="center pop" style="background:var(--bg)"><div style="font-size:54px">🍊</div><div class="logo">Yumora</div><div class="mut">Good food. Good mood. Every day.</div></div>';
+else if(sc=="onb"){var o=OB[s.ob];h='<div class="center"><div class="row sp" style="width:100%;position:absolute;top:16px;padding:0 16px"><span></span><button onclick="s.scr=\'main\';draw()" class="or">Skip</button></div><div class="ph" style="width:220px;height:220px;font-size:100px;border-radius:40px">'+o[0]+'</div><h1 style="font-size:26px">'+o[1]+'</h1><div class="mut">'+o[2]+'</div><div class="dots">'+OB.map(function(_,i){return '<i class="'+(i==s.ob?"on":"")+'"></i>'}).join("")+'</div><button class="btn" onclick="if(s.ob<2){s.ob++;draw()}else{s.scr=\'main\';draw()}">'+(s.ob<2?"Next":"Get started")+'</button></div>'}
+else if(sc=="main")h=main();else if(sc=="vendor")h=vendor();else if(sc=="cart")h=cart();else if(sc=="checkout")h=checkout();else if(sc=="paid")h=paid();else if(sc=="track")h=track();
+if(s.modal=="food")h+=foodSheet();
+if(s.modal=="conflict")h+='<div class="over"><div class="sheet"><h3>Start a new cart?</h3><div class="mut" style="margin:8px 0 14px">Your cart has food from another vendor. One order can only include one vendor, so you can finish that order first or start fresh.</div><button class="btn" onclick="s.modal=\'food\';addCart(true)">Start a new cart</button><button class="btn sec" style="margin-top:8px" onclick="s.modal=null;go(\'cart\')">Finish current order</button></div></div>';
+if(s.modal=="paying")h+='<div class="over" style="align-items:center"><div class="sheet" style="border-radius:20px;margin:24px;width:auto;text-align:center;flex:1">Confirming your payment…<div class="mut">Please don’t close the app.</div></div></div>';
+if(s.modal=="rate")h+='<div class="over" onclick="if(event.target==this){s.modal=null;draw()}"><div class="sheet"><h3>How was your meal?</h3><div class="mut">Rate food, packaging, vendor and delivery.</div><div style="font-size:34px;margin:12px 0">⭐⭐⭐⭐⭐</div><textarea rows="2" placeholder="Write a review (optional)"></textarea><button class="btn" style="margin-top:10px" onclick="s.modal=null;toast(\'Thanks for your review!\');setTimeout(function(){tab(\'home\')},1200)">Submit review</button></div></div>';
+if(s.toast)h+='<div class="toast" role="status">'+s.toast+'</div>';
+var a=document.activeElement,id=a&&a.id,v=a&&a.value;
+$("app").innerHTML=h;}
+draw();setTimeout(function(){go("onb")},1600);
+</script></body></html>

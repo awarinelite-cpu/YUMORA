@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yumora Vendor – Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF9F2;--card:#fff;--tx:#252525;--mut:#7a7068;--peach:#FFE8D8;--or:#F47B38;--gr:#205C45;--line:#f0e4d8;--grbg:#e3f1ea;--rd:#c0392b;--rdbg:#fde8e5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a17;--card:#2a2622;--tx:#f6efe8;--mut:#b5a99d;--peach:#3b2a1f;--line:#3a342e;--grbg:#1f3a2f;--gr:#6fd0a3;--rd:#ff8a7a;--rdbg:#3d2420;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1a17;--card:#2a2622;--tx:#f6efe8;--mut:#b5a99d;--peach:#3b2a1f;--line:#3a342e;--grbg:#1f3a2f;--gr:#6fd0a3;--rd:#ff8a7a;--rdbg:#3d2420;color-scheme:dark}
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{background:var(--bg);color:var(--tx);font:400 15px/1.45 Inter,system-ui,sans-serif}
+h1,h2,h3,.h{font-family:Manrope,Inter,system-ui,sans-serif;font-weight:800}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+#app{max-width:520px;height:100%;margin:0 auto;position:relative;overflow:hidden;background:var(--bg)}
+.scr{position:absolute;inset:0;overflow-y:auto;padding:16px 16px 100px}
+.btn{background:var(--or);color:#fff;font-weight:600;border-radius:14px;padding:12px 16px;min-height:46px}
+.btn.sec{background:var(--peach);color:var(--or)}.btn.red{background:var(--rdbg);color:var(--rd)}.btn.w{width:100%}
+.card{background:var(--card);border-radius:18px;border:1px solid var(--line);padding:14px}
+.row{display:flex;align-items:center;gap:10px}.sp{justify-content:space-between}.g{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.mut{color:var(--mut);font-size:13px}.or{color:var(--or);font-weight:600}
+.chip{padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);white-space:nowrap;font-size:14px;min-height:40px}.chip.on{background:var(--or);color:#fff;border-color:var(--or)}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:12px 0}
+.badge{border-radius:99px;padding:2px 9px;font-size:12px;font-weight:600;background:var(--peach);color:var(--or)}.badge.gr{background:var(--grbg);color:var(--gr)}.badge.rd{background:var(--rdbg);color:var(--rd)}
+.sw{width:54px;height:30px;border-radius:99px;background:var(--line);position:relative;flex:none;transition:.2s}.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}.sw.on{background:var(--gr)}.sw.on::after{left:27px}
+input,textarea,select{font:inherit;width:100%;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:12px;padding:11px 13px;margin-top:6px}
+label{font-size:13px;color:var(--mut);display:block;margin-top:10px}
+.nav{position:absolute;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--mut);min-height:48px;gap:2px}.nav button.on{color:var(--or);font-weight:600}.nav span{font-size:20px}
+.over{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;align-items:flex-end}
+.sheet{background:var(--bg);border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));width:100%;max-height:90%;overflow-y:auto}
+.toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:99px;z-index:30;font-size:14px;white-space:nowrap}
+.ph{background:var(--peach);display:grid;place-items:center;border-radius:12px;width:52px;height:52px;font-size:28px;flex:none}
+.big{font:800 22px Manrope,sans-serif}
+.empty{text-align:center;padding:40px 16px}
+</style></head><body><div id="app"></div>
+<script>
+var N=function(n){return "₦"+Math.round(n).toLocaleString("en-NG")};
+var COMM=0.10;
+var s={tab:"home",open:true,ot:"New",sel:null,modal:null,toast:"",comm:COMM,
+orders:[
+{id:"YM-4821",c:"Hannatu A.",ph:"0803 000 1122",items:[["Party Jollof Rice",2,5000,"Large, Chicken"],["Chapman",2,2400,""]],note:"Less pepper, please.",del:"Yumora rider",pay:"Paid",st:"New",ago:2},
+{id:"YM-4819",c:"Ibrahim S.",ph:"0805 000 3344",items:[["Egusi Soup & Pounded Yam",1,3200,"Beef"]],note:"",del:"Pickup",pay:"Paid",st:"New",ago:6},
+{id:"YM-4815",c:"Chidi O.",ph:"0807 000 5566",items:[["Party Jollof Rice",1,2500,"Fish, Fried plantain"]],note:"Gate B, blue fence.",del:"Vendor delivery",pay:"Paid",st:"Preparing",ago:14},
+{id:"YM-4810",c:"Zainab M.",ph:"0809 000 7788",items:[["Chapman",3,3600,""]],note:"",del:"Vendor delivery",pay:"Paid",st:"Ready",ago:25},
+{id:"YM-4802",c:"Tunde B.",ph:"0701 000 9900",items:[["Egusi Soup & Pounded Yam",2,6400,"Chicken"]],note:"",del:"Yumora rider",pay:"Paid",st:"Completed",ago:90},
+{id:"YM-4798",c:"Amaka N.",ph:"0802 000 1212",items:[["Party Jollof Rice",1,2500,""]],note:"",del:"Pickup",pay:"Paid",st:"Cancelled",ago:130,why:"Out of stock"}],
+menu:[{n:"Party Jollof Rice",p:2500,a:true,st:20,cat:"Mains",e:"🍛"},{n:"Egusi Soup & Pounded Yam",p:3200,a:true,st:12,cat:"Mains",e:"🥘"},{n:"Chapman",p:1200,a:true,st:40,cat:"Drinks",e:"🍹"},{n:"Ofada Rice & Stew",p:3000,a:false,st:0,cat:"Mains",e:"🌶️"}],
+store:{name:"Mama Titi’s Kitchen",hrs:"9:00 am – 10:00 pm",min:2000,prep:30,vd:true,yd:true,pu:true,ann:""}};
+var TABS=["New","Accepted","Preparing","Ready","Completed","Cancelled"];
+function tot(o){return o.items.reduce(function(a,i){return a+i[2]},0)}
+function toast(m){s.toast=m;draw();setTimeout(function(){s.toast="";draw()},1800)}
+function T(t){s.tab=t;s.sel=null;draw()}
+function setSt(id,st,m){var o=s.orders.filter(function(x){return x.id==id})[0];o.st=st;s.modal=null;s.sel=null;s.ot=st=="Accepted"||st=="Preparing"||st=="Ready"||st=="Completed"||st=="Cancelled"?st:s.ot;toast(m||("Order "+st.toLowerCase()));}
+function cnt(st){return s.orders.filter(function(o){return o.st==st}).length}
+function done(){return s.orders.filter(function(o){return o.st=="Completed"})}
+function gross(){return done().reduce(function(a,o){return a+tot(o)},0)}
+function bars(){var d=[["Mon",42],["Tue",55],["Wed",38],["Thu",64],["Fri",81],["Sat",96],["Sun",70]],m=96;
+return '<svg viewBox="0 0 320 130" width="100%" role="img" aria-label="Weekly sales in thousands of naira">'+d.map(function(x,i){var h=x[1]/m*90;return '<rect x="'+(i*44+10)+'" y="'+(100-h)+'" width="28" height="'+h+'" rx="6" fill="var(--or)" opacity="'+(x[0]=="Sat"?1:.55)+'"/><text x="'+(i*44+24)+'" y="118" text-anchor="middle" font-size="11" fill="var(--mut)">'+x[0]+'</text><text x="'+(i*44+24)+'" y="'+(94-h)+'" text-anchor="middle" font-size="10" fill="var(--mut)">'+x[1]+'k</text>'}).join("")+'</svg>'}
+function home(){var g=gross();
+return '<div class="row sp"><div><div class="mut">Vendor dashboard</div><h2>'+s.store.name+'</h2></div><button style="font-size:22px;min-width:44px;min-height:44px" aria-label="Notifications" onclick="toast(\'You have '+cnt("New")+' new orders\')">🔔</button></div>'
++'<div class="card row sp" style="margin:12px 0"><div><b>Store '+(s.open?"open":"closed")+'</b><div class="mut">'+(s.open?"Customers can place orders":"New orders are paused")+'</div></div><button class="sw '+(s.open?"on":"")+'" role="switch" aria-checked="'+s.open+'" aria-label="Store open or closed" onclick="s.open=!s.open;draw()"></button></div>'
++'<div class="g"><div class="card"><div class="mut">Today’s revenue</div><div class="big or">'+N(g+9400)+'</div></div><div class="card"><div class="mut">Today’s orders</div><div class="big">'+s.orders.length+'</div></div><div class="card"><div class="mut">Pending</div><div class="big">'+(cnt("New")+cnt("Accepted")+cnt("Preparing"))+'</div></div><div class="card"><div class="mut">Completed</div><div class="big">'+cnt("Completed")+'</div></div></div>'
++'<div class="card" style="margin-top:12px"><div class="row sp"><b>Sales overview</b><span class="mut">This week · ₦ thousands</span></div>'+bars()+'</div>'
++'<div class="row sp" style="margin:16px 0 8px"><h3>Recent orders</h3><button class="or" onclick="T(\'orders\')">See all</button></div>'+s.orders.slice(0,3).map(oRow).join("")
++'<h3 style="margin:16px 0 8px">Popular meals</h3><div class="card"><div class="row sp"><span>🍛 Party Jollof Rice</span><span class="mut">48 sold</span></div><div class="row sp" style="margin-top:8px"><span>🥘 Egusi & Pounded Yam</span><span class="mut">31 sold</span></div></div>'
++'<h3 style="margin:16px 0 8px">Payout summary</h3><div class="card row sp"><div><div class="mut">Available balance</div><div class="big">'+N(earn().avail)+'</div></div><button class="btn sec" onclick="T(\'earn\')">View</button></div>'}
+function oRow(o){var b={New:"",Accepted:"gr",Preparing:"gr",Ready:"gr",Completed:"gr",Cancelled:"rd"}[o.st];
+return '<button class="card row sp" style="width:100%;text-align:left;margin-bottom:8px" onclick="s.sel=\''+o.id+'\';s.tab=\'orders\';draw()"><div><b>#'+o.id+'</b> · '+o.c+'<div class="mut">'+o.items.length+' item(s) · '+o.del+' · '+o.ago+' min ago</div></div><div style="text-align:right"><div class="or">'+N(tot(o))+'</div><span class="badge '+b+'">'+o.st+'</span></div></button>'}
+function orders(){if(s.sel)return detail();var l=s.orders.filter(function(o){return o.st==s.ot});
+return '<h2>Orders</h2><div class="tabs">'+TABS.map(function(t){return '<button class="chip '+(s.ot==t?"on":"")+'" onclick="s.ot=\''+t+'\';draw()">'+t+' ('+cnt(t)+')</button>'}).join("")+'</div>'+(l.length?l.map(oRow).join(""):'<div class="empty"><div style="font-size:48px">🍽️</div><h3>No '+s.ot.toLowerCase()+' orders</h3><div class="mut">New orders will appear here instantly.</div></div>')}
+function detail(){var o=s.orders.filter(function(x){return x.id==s.sel})[0],a="";
+var A={New:'<div class="row"><button class="btn w" onclick="s.modal=\'accept\';draw()">Accept</button><button class="btn red w" onclick="s.modal=\'reject\';draw()">Reject</button></div>',Accepted:'<button class="btn w" onclick="setSt(\''+o.id+'\',\'Preparing\')">Mark preparing</button>',Preparing:'<button class="btn w" onclick="setSt(\''+o.id+'\',\'Ready\')">Mark ready</button>',Ready:o.del=="Pickup"?'<button class="btn w" onclick="setSt(\''+o.id+'\',\'Completed\',\'Pickup completed\')">Complete pickup order</button>':'<button class="btn w" onclick="setSt(\''+o.id+'\',\'Completed\',\'Handed over to rider\')">Hand over to rider</button>'};
+return '<button class="chip" onclick="s.sel=null;draw()">← Orders</button><h2 style="margin:12px 0 4px">#'+o.id+'</h2><span class="badge">'+o.st+'</span>'
++'<div class="card" style="margin-top:12px"><b>'+o.c+'</b><div class="mut">📞 '+o.ph+'</div><div class="mut">'+o.del+' · Payment: '+o.pay+'</div>'+(o.st=="New"||o.st=="Accepted"||o.st=="Preparing"?'<div class="mut">Prepare within '+(30-o.ago>0?30-o.ago:5)+' min</div>':'')+(o.why?'<div class="mut">Reason: '+o.why+'</div>':'')+'</div>'
++'<div class="card" style="margin-top:10px">'+o.items.map(function(i){return '<div class="row sp" style="margin-bottom:8px"><div><b>'+i[1]+'×</b> '+i[0]+(i[3]?'<div class="mut">'+i[3]+'</div>':'')+'</div><span>'+N(i[2])+'</span></div>'}).join("")+(o.note?'<div class="mut" style="border-top:1px solid var(--line);padding-top:8px">“'+o.note+'”</div>':'')+'</div>'
++'<div style="margin-top:14px">'+(A[o.st]||"")+'</div>'}
+function earn(){var g=gross()+9400,c=g*s.comm,r=0;return{g:g,c:c,r:r,net:g-c-r,avail:(g-c-r)*0.6,pend:(g-c-r)*0.4}}
+function earnings(){var e=earn();
+return '<h2>Earnings and payouts</h2><div class="card" style="margin:12px 0"><div class="mut">Available balance</div><div class="big or">'+N(e.avail)+'</div><div class="mut">Pending settlement '+N(e.pend)+'</div><button class="btn w" style="margin-top:10px" onclick="toast(\'Payout requested for admin approval\')">Request payout</button></div>'
++'<div class="card">'+[["Gross revenue",e.g],["Platform commission ("+Math.round(s.comm*100)+"%)",-e.c],["Refunds and adjustments",-e.r]].map(function(x){return '<div class="row sp" style="margin-bottom:8px"><span>'+x[0]+'</span><span>'+(x[1]<0?"−":"")+N(Math.abs(x[1]))+'</span></div>'}).join("")+'<div class="row sp" style="border-top:1px solid var(--line);padding-top:8px"><b>Net vendor earnings</b><b class="or">'+N(e.net)+'</b></div></div>'
++'<h3 style="margin:16px 0 8px">Completed orders</h3>'+done().map(function(o){return '<div class="card row sp" style="margin-bottom:8px"><div><b>#'+o.id+'</b><div class="mut">Sale '+N(tot(o))+' − fee '+N(tot(o)*s.comm)+'</div></div><b class="or">'+N(tot(o)*(1-s.comm))+'</b></div>'}).join("")
++'<h3 style="margin:16px 0 8px">Payout history</h3><div class="card row sp"><div><b>Weekly payout</b><div class="mut">Settled to bank account</div></div><span class="badge gr">Paid</span></div>'}
+function menu(){return '<div class="row sp"><h2>Menu</h2><button class="btn" onclick="s.modal=\'add\';draw()">+ Add item</button></div><div style="margin-top:12px">'+s.menu.map(function(m,i){return '<div class="card row" style="margin-bottom:8px"><div class="ph">'+m.e+'</div><div style="flex:1"><b>'+m.n+'</b><div class="mut">'+m.cat+' · Stock '+m.st+'</div><div class="or">'+N(m.p)+'</div></div><div style="text-align:center"><button class="sw '+(m.a?"on":"")+'" role="switch" aria-checked="'+m.a+'" aria-label="Available" onclick="s.menu['+i+'].a=!s.menu['+i+'].a;draw()"></button><div class="mut">'+(m.a?"Available":"Unavailable")+'</div></div></div>'}).join("")+'</div>'}
+function addSheet(){return '<div class="over" onclick="if(event.target==this){s.modal=null;draw()}"><div class="sheet"><h3>Add new item</h3><label>Meal name</label><input id="mn" placeholder="e.g. Pepper soup"><label>Description</label><textarea id="md" rows="2"></textarea><label>Category</label><select id="mc"><option>Mains</option><option>Drinks</option><option>Sides</option><option>Desserts</option></select><label>Base price (₦)</label><input id="mp" type="number" inputmode="numeric"><label>Stock quantity</label><input id="ms" type="number" inputmode="numeric" value="10"><div id="er" class="mut" style="color:var(--rd);margin-top:8px"></div><button class="btn w" style="margin-top:12px" onclick="saveItem()">Save item</button></div></div>'}
+function saveItem(){var n=document.getElementById("mn").value.trim(),p=+document.getElementById("mp").value;if(!n||!(p>0)){document.getElementById("er").textContent="Enter a meal name and a valid price.";return}s.menu.push({n:n,p:p,a:true,st:+document.getElementById("ms").value||0,cat:document.getElementById("mc").value,e:"🍽️"});s.modal=null;toast("Item added")}
+function store(){var t=s.store;function sw(k,l){return '<div class="row sp" style="padding:10px 0"><span>'+l+'</span><button class="sw '+(t[k]?"on":"")+'" role="switch" aria-checked="'+t[k]+'" aria-label="'+l+'" onclick="s.store.'+k+'=!s.store.'+k+';draw()"></button></div>'}
+return '<h2>Store</h2><div class="card" style="margin:12px 0"><b>'+t.name+'</b> <span class="badge gr">✓ Verified</span><div class="mut">Opening hours: '+t.hrs+'</div><label>Minimum order (₦)</label><input type="number" inputmode="numeric" value="'+t.min+'" oninput="s.store.min=+this.value"><label>Preparation time (min)</label><input type="number" inputmode="numeric" value="'+t.prep+'" oninput="s.store.prep=+this.value"><label>Store announcement</label><input value="'+t.ann+'" placeholder="e.g. No deliveries after 9pm" oninput="s.store.ann=this.value"></div><h3>Delivery options</h3><div class="card">'+sw("vd","Vendor delivery")+sw("yd","Yumora rider")+sw("pu","Pickup")+'</div><button class="btn w" style="margin-top:12px" onclick="toast(\'Store settings saved\')">Save changes</button>'}
+function draw(){var N2=[["home","🏠","Home"],["orders","🧾","Orders"],["menu","🍴","Menu"],["earn","💰","Earnings"],["store","🏪","Store"]],b;
+b={home:home,orders:orders,menu:menu,earn:earnings,store:store}[s.tab]();
+var h='<div class="scr">'+b+'</div><div class="nav">'+N2.map(function(t){return '<button class="'+(s.tab==t[0]?"on":"")+'" onclick="T(\''+t[0]+'\')"><span>'+(t[0]=="orders"&&cnt("New")?"🧾":t[1])+'</span>'+t[2]+(t[0]=="orders"&&cnt("New")?' · '+cnt("New"):"")+'</button>'}).join("")+'</div>';
+if(s.modal=="accept"){h+='<div class="over" onclick="if(event.target==this){s.modal=null;draw()}"><div class="sheet"><h3>Set preparation time</h3><div class="tabs">'+[15,20,30,45].map(function(m){return '<button class="chip" onclick="setSt(\''+s.sel+'\',\'Accepted\',\'Accepted · ready in '+m+' min\')">'+m+' min</button>'}).join("")+'</div><div class="mut">The customer sees your estimate right away.</div></div></div>'}
+if(s.modal=="reject"){h+='<div class="over" onclick="if(event.target==this){s.modal=null;draw()}"><div class="sheet"><h3>Reject this order?</h3><div class="mut" style="margin-bottom:8px">Pick a reason. The customer will be told.</div>'+["Out of stock","Too busy right now","Closing soon"].map(function(r){return '<button class="btn sec w" style="margin-bottom:8px" onclick="s.orders.filter(function(x){return x.id==s.sel})[0].why=\''+r+'\';setSt(s.sel,\'Cancelled\',\'Order rejected\')">'+r+'</button>'}).join("")+'</div></div>'}
+if(s.modal=="add")h+=addSheet();
+if(s.toast)h+='<div class="toast" role="status">'+s.toast+'</div>';
+document.getElementById("app").innerHTML=h}
+draw();
+</script></body></html>
